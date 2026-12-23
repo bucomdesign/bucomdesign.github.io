@@ -26,8 +26,95 @@
         </div>
       </div>
     </nav>
+    <main>
+      <title>COM CM 731 - Fall 2026 Guest Highlights</title>
+  <link rel="icon" type="image/png" href="https://bucomdesign.github.io/favicon.png">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://bucomdesign.github.io/styles.css" />
+  <style>
+    .article { max-width: 960px; margin: 0 auto; }
+    .article p { color: var(--text-body); }
+    .article h3 { font-size: 1.25rem; margin: 2.5rem 0 0.5rem; }
+    .article .project-media { margin: 1.5rem 0 0; }
+    .article .project-media img { cursor: auto; }
+    .article .project-media:hover img { transform: none; }
+    .article .empty { padding: 3rem 1rem; text-align: center; border-style: dashed; color: var(--text-muted); font-size: 0.875rem; overflow-wrap: anywhere; }
+    .article .empty img { display: none; }
+    .article .empty::before { content: "Add photo: " attr(data-file); }
+    .guest, .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start; }
+    .guest { margin-top: 2.5rem; }
+    .guest h3 { margin-top: 0; }
+    .guest .project-media, .pair .project-media { margin: 0; }
+    .pair { margin-top: 1.5rem; }
+    @media (max-width: 768px) { .guest, .pair { grid-template-columns: 1fr; gap: 1rem; } }
+  </style>
+</head>
+<body>
+  <div class="page-container">
+    <nav class="main-nav">
+      <div class="nav-container">
+        <a href="https://bucomdesign.github.io/" class="nav-brand"><span class="brand-dot"></span>bu.com.design</a>
+        <div class="nav-divider"></div>
+        <a href="index.html">INTRO TO CM731</a>
+        <div class="nav-dropdown">
+          <button class="dropdown-trigger" style="color: var(--bu-red);">OUR CLASS ▾</button>
+          <div class="dropdown-content">
+            <a href="fall2026.html" style="color: var(--bu-red);">Cohort 1: Fall 2026</a>
+            <a href="resources.html" class="disabled">Resources</a>
+          </div>
+        </div>
+      </div>
+    </nav>
 
     <main>
+      <article class="article">
+        <h1 class="page-title">Semester Highlight: Learning from our guests</h1>
+        <p class="page-subtitle">Cohort 1: Fall 2026</p>
+
+        <p>This fall, our first cohort had the pleasure of welcoming guest experts from the UX, product and brand worlds. Their sessions covered insight synthesis, collaboration, interface and prototyping, and brand identity.</p>
+
+        <section class="guest">
+        <div class="project-media" data-file="images/guests/colin.jpg"><img src="images/guests/colin.jpg" alt="Colin Hynes" onerror="this.parentNode.classList.add('empty')"></div>
+        <div>
+        <h3>Insight synthesis</h3>
+        <p><a class="text-link" href="https://www.linkedin.com/in/colinhynes">Colin Hynes</a>, a BU COM alum based in the Boston area, owns the UX studio <a class="text-link" href="https://zerodegreesinc.com/">Zero Degree Inc.</a> Initial intro by <a class="text-link" href="https://www.bu.edu/com/profile/amy-shanler/">Professor Amy Shanler</a>, he joined us to talk about the step that turns research into a clear design direction.</p>
+        </div>
+        </section>
+
+        <section class="guest">
+        <div class="project-media" data-file="images/guests/aaron.jpg"><img src="images/guests/aaron.jpg" alt="Aaron Druck" onerror="this.parentNode.classList.add('empty')"></div>
+        <div>
+        <h3>Collaboration</h3>
+        <p><strong>Aaron Druck</strong>, a BU COM alum and a former colleague of mine at Google, works in product design at Google and previously worked at Mozilla, Yahoo and ESPN. He shared his perspective on collaboration, a skill every designer relies on to move ideas forward with a team.</p>
+        </div>
+        </section>
+
+        <section class="guest">
+        <div class="project-media" data-file="images/guests/min-tob.jpg"><img src="images/guests/min-tob.jpg" alt="Min Kim and Tob Siripak" onerror="this.parentNode.classList.add('empty')"></div>
+        <div>
+        <h3>Interface and prototyping</h3>
+        <p>My friends <a class="text-link" href="https://www.linkedin.com/in/alsrud918">Min Kim</a> and <strong>Tob Siripak</strong> are founders of <a class="text-link" href="https://gesso.build/">Gesso</a>, an AI creative team for builders, with product design experience at Meta, Verily (Google Health) and LinkedIn. They led our look at interfaces and prototyping, where concepts become something people can see and try.</p>
+        </div>
+        </section>
+
+        <section class="guest">
+        <div class="project-media" data-file="images/guests/ivellisse.jpg"><img src="images/guests/ivellisse.jpg" alt="Ivellisse Morales" onerror="this.parentNode.classList.add('empty')"></div>
+        <div>
+        <h3>Brand identity</h3>
+        <p><a class="text-link" href="http://www.linkedin.com/in/ivellissemmorales">Ivellisse Morales</a>, a BU COM alum, founded <a class="text-link" href="https://bombilla.co/about">Bombilla</a>, a brand agency in Cambridge, MA. Introduced by Lu He from alumni engagement, she joined us to explore how brand identity gives a product a recognizable voice and character.</p>
+        </div>
+        </section>
+
+        <h3>Final presentations</h3>
+        <p>Colin and Ivellisse returned for our final student presentations to share their perspectives and insights.</p>
+        <div class="pair">
+        <div class="project-media" data-file="images/guests/final-1.jpg"><img src="images/guests/final-1.jpg" alt="Guests at the Fall 2026 final student presentations" onerror="this.parentNode.classList.add('empty')"></div>
+        <div class="project-media" data-file="images/guests/final-2.jpg"><img src="images/guests/final-2.jpg" alt="Fall 2026 final student presentations" onerror="this.parentNode.classList.add('empty')"></div>
+        </div>
+
+        <h3>Thank you</h3>
+        <p>To all our guests thank you for your time and generosity toward our new cohort.</p>
+      </article>
          <!-- STUDENT PROJECTS SECTION -->
       <section>
         <h2 class="section-title" style="border-bottom: 1px solid var(--bu-border); padding-bottom: 1rem; margin-bottom: 2rem;">
