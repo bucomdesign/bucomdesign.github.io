@@ -41,19 +41,42 @@
     <main>
       <h1 class="page-title" style="margin-bottom: 2rem;"><span class="brand-dot-large"></span> bu.com.design</h1>
       <!-- ===============================================================
-           SEMESTER HIGHLIGHT
-           Each semester, change: photo, alt text, label, title,
-           summary and the two links.
+           SEMESTER HIGHLIGHT CAROUSEL
+           One <article class="highlight"> per slide. Copy, remove or
+           reorder slides and the dots update on their own.
+           Photos are cropped from the center to fill their space.
+           Add the class "highlight-wide" for a panoramic group photo.
       ================================================================ -->
-      <section class="highlight" aria-labelledby="highlight-title">
-        <a class="highlight-media" href="hcd/cm731/fall2026.html" tabindex="-1" aria-hidden="true">
-          <img src="hcd/cm731/images/guests/final_1.jpg" alt="">
-        </a>
-        <div class="highlight-body">
-          <p class="highlight-label">CM731 &bull; Human-Centered Design 1</p>
-          <h2 class="section-title" id="highlight-title">Fall 2026 Highlight: Learning from our guests</h2>
-          <p class="highlight-text">Our first cohort had the pleasure of welcoming guest experts from the UX, product and brand worlds. Their sessions covered insight synthesis, collaboration, interface and prototyping, and brand identity.</p>
-          <a class="highlight-link" href="hcd/cm731/fall2026.html">Meet our guests &rarr;</a>
+      <section class="highlights" aria-roledescription="carousel" aria-label="Semester highlights" data-interval="6000">
+        <div class="highlights-track">
+
+          <article class="highlight" aria-labelledby="highlight-1">
+            <a class="highlight-media" href="hcd/cm731/fall2026.html" tabindex="-1" aria-hidden="true">
+              <img src="hcd/cm731/images/guests/final_1.jpg" alt="">
+            </a>
+            <div class="highlight-body">
+              <p class="highlight-label">CM731 &bull; Human-Centered Design 1</p>
+              <h2 class="section-title" id="highlight-1">Fall 2026 Highlight: Learning from our guests</h2>
+              <p class="highlight-text">Our first cohort had the pleasure of welcoming guest experts from the UX, product and brand worlds. Their sessions covered insight synthesis, collaboration, interface and prototyping, and brand identity.</p>
+              <a class="highlight-link" href="hcd/cm731/fall2026.html">Meet our guests &rarr;</a>
+            </div>
+          </article>
+
+          <article class="highlight highlight-wide" aria-labelledby="highlight-2">
+            <a class="highlight-media" href="cm501/fall2026.html" tabindex="-1" aria-hidden="true">
+              <img src="cm501/images/cm501_groupcrop.png" alt="">
+            </a>
+            <div class="highlight-body">
+              <p class="highlight-label">CM501 &bull; Design Strategy &amp; Software 1</p>
+              <h2 class="section-title" id="highlight-2">Another year of visual design projects from our undergraduates</h2>
+              <p class="highlight-text">See the visual identity and campaign design work from our Fall 2026 students.</p>
+              <a class="highlight-link" href="cm501/fall2026.html">See Fall 2026 projects &rarr;</a>
+            </div>
+          </article>
+
+        </div>
+        <div class="highlights-controls" hidden>
+          <div class="highlights-dots"></div>
         </div>
       </section>
 
@@ -169,5 +192,67 @@
       &copy; 2026. Jen Jiun Choi. All rights reserved.
     </footer>
   </div>
+  <script>
+  // Highlight carousel: rotates on its own and can be swiped.
+  (function () {
+    var root = document.querySelector('.highlights');
+    if (!root) return;
+    var track = root.querySelector('.highlights-track');
+    var slides = track.querySelectorAll('.highlight');
+    if (slides.length < 2) return;
+    var controls = root.querySelector('.highlights-controls');
+    var dots = root.querySelector('.highlights-dots');
+    var delay = Number(root.dataset.interval) || 6000;
+    var index = 0, timer = null, hovering = false, focused = false;
+    // No auto-rotation for visitors who ask for less motion
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    slides.forEach(function (slide, i) {
+      var dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'highlights-dot';
+      dot.setAttribute('aria-label', 'Show highlight ' + (i + 1) + ' of ' + slides.length);
+      dot.addEventListener('click', function () { go(i); schedule(); });
+      dots.appendChild(dot);
+    });
+
+    function mark(i) {
+      index = i;
+      dots.querySelectorAll('button').forEach(function (d, n) {
+        d.setAttribute('aria-current', n === i ? 'true' : 'false');
+      });
+      slides.forEach(function (s, n) { s.inert = n !== i; });
+    }
+    function go(i) {
+      mark(i);
+      track.scrollTo({ left: i * track.clientWidth });
+    }
+    function schedule() {
+      clearInterval(timer);
+      if (!still && !hovering && !focused && !document.hidden) {
+        timer = setInterval(function () { go((index + 1) % slides.length); }, delay);
+      }
+    }
+    root.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { hovering = true; schedule(); } });
+    root.addEventListener('pointerleave', function () { hovering = false; schedule(); });
+    track.addEventListener('focusin', function (e) { focused = e.target.matches(':focus-visible'); schedule(); });
+    track.addEventListener('focusout', function () { focused = false; schedule(); });
+    // Swiping restarts the countdown
+    track.addEventListener('touchstart', function () { clearInterval(timer); }, { passive: true });
+    track.addEventListener('touchend', schedule, { passive: true });
+    track.addEventListener('touchcancel', schedule, { passive: true });
+    var settle;
+    track.addEventListener('scroll', function () {
+      clearTimeout(settle);
+      settle = setTimeout(function () { mark(Math.round(track.scrollLeft / track.clientWidth)); }, 120);
+    }, { passive: true });
+    document.addEventListener('visibilitychange', schedule);
+    window.addEventListener('resize', function () { go(index); });
+
+    controls.hidden = false;
+    mark(0);
+    schedule();
+  })();
+  </script>
 </body>
 </html>
