@@ -1554,10 +1554,12 @@ img, video, iframe {
    CLASS PLAYLIST (homepage header player)
 ----------------------------------------------------------------- */
 .landing-header-content{flex-wrap:wrap}
-/* Spotify's slim player is 80px tall, so it is scaled to 75% (240 x 60) */
-.mini-player{margin-left:auto;width:240px;height:60px;overflow:hidden}
-.mini-player iframe{display:block;width:320px;height:80px;border:0;border-radius:12px;transform:scale(.75);transform-origin:top left}
+.mini-player{position:relative;margin-left:auto;display:flex;align-items:center;gap:.75rem;padding:.4rem;background:#fff;border:1px solid var(--bu-border);border-radius:9999px}
+.mini-cover{width:40px;height:40px;border-radius:50%;object-fit:cover}
+.mini-title{font-size:.875rem;font-weight:600;line-height:1.2;padding-left:.25rem}
+.mini-title small{display:block;font-weight:400;color:var(--text-muted)}
+.mini-play{width:40px;height:40px;border-radius:50%;border:1px solid var(--bu-border);background:#fff;color:var(--bu-dark);cursor:pointer}
+.mini-play:hover{color:var(--bu-red);border-color:var(--bu-red)}
+.mini-play:disabled{opacity:.4;cursor:default}
+.mini-engine{position:absolute;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none}
 @media(max-width:760px){.mini-player{margin-left:0}}
-/* White look: inverts Spotify's dark theme. Delete the filter line to restore it. */
-.mini-player{border:1px solid var(--bu-border);border-radius:9px;height:62px;width:242px}
-.mini-player iframe{filter:invert(1) hue-rotate(180deg) brightness(1.18)}
