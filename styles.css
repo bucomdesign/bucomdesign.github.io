@@ -190,7 +190,8 @@ main {
   background: transparent;
 }
 
-.nav-dropdown:hover .dropdown-content {
+.nav-dropdown:hover .dropdown-content,
+.nav-dropdown:focus-within .dropdown-content {
   display: block;
 }
 
@@ -1136,125 +1137,273 @@ footer {
 }
 
 /* -----------------------------------------------------------------
-   RESPONSIVE / MOBILE OVERRIDES
+   MOBILE DESIGN SYSTEM  (768px and below; desktop is unaffected)
+   1. Tokens  2. Type  3. Navigation  4. Components  5. Pages
 ----------------------------------------------------------------- */
+img, video, iframe {
+  max-width: 100%;
+}
+
 @media (max-width: 768px) {
-  /* Layout */
-  .page-container {
-    padding: 2rem 1rem;
+  /* ---------- 1. Tokens ---------- */
+  :root {
+    /* Color */
+    --bu-red: #CC0000;
+    --red-press: #A30000;
+    --red-tint: #FDF0F0;
+    --bu-dark: #141414;
+    --text-body: #3A3F47;
+    --text-muted: #5C6370;
+    --canvas: #F5F4F2;
+    --surface: #FFFFFF;
+    --bu-gray-light: #EEEDEA;
+    --bu-border: #E3E1DD;
+    /* Type */
+    --fs-display: clamp(1.625rem, 8vw, 2rem);
+    --fs-title: 1.375rem;
+    --fs-heading: 1.125rem;
+    --fs-body: 1rem;
+    --fs-label: 0.875rem;
+    --fs-caption: 0.75rem;
+    /* Space (4pt scale) */
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.5rem;
+    --space-6: 2rem;
+    --space-7: 3rem;
+    /* Shape and touch */
+    --radius-s: 0.625rem;
+    --radius-l: 1rem;
+    --radius-pill: 999px;
+    --tap: 3rem;
   }
-  
-  /* Navigation */
+
+  /* ---------- 2. Type and page ---------- */
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body { background: var(--canvas); font-size: var(--fs-body); }
+  .page-container { padding: 0 var(--space-4) var(--space-6); min-height: 100svh; }
+  h1, h2, h3 { text-wrap: balance; }
+  .page-title { font-size: var(--fs-display); font-weight: 800; letter-spacing: -0.025em; line-height: 1.12; }
+  .page-subtitle { flex-wrap: wrap; font-size: var(--fs-body); margin-bottom: var(--space-5); }
+  .section-title { font-size: var(--fs-title); font-weight: 800; letter-spacing: -0.015em; line-height: 1.25; }
+  .section-desc { font-size: 0.9375rem; margin-bottom: var(--space-4); }
+  footer { margin-top: var(--space-7); padding-top: var(--space-5); font-size: var(--fs-caption); line-height: 1.7; }
+  a:focus-visible, button:focus-visible, select:focus-visible { outline: 3px solid var(--bu-red); outline-offset: 2px; }
+
+  /* ---------- 3. Navigation: tabs stay pinned while scrolling ---------- */
   .main-nav {
-    margin-bottom: 2rem;
-  }
-  
-  .nav-container {
-    flex-wrap: wrap;
-    gap: 1rem 1.5rem; /* Row gap, Col gap */
-  }
-  
-  .nav-brand {
-    width: 100%;
-    margin-bottom: 0.5rem;
-    font-size: 1.75rem; /* Make logo slightly larger on mobile for brand presence */
-  }
-  
-  .nav-divider {
-    display: none;
-  }
-  
-  .nav-link, .dropdown-trigger {
-    font-size: 0.95rem;
-    padding: 0.5rem 0;
-  }
-
-  /* Header */
-  .landing-header-content {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 1rem;
-  }
-  
-   .bu-logo {
-    display: none; /* Hidden on mobile per request */
-  }
-  
-  .header-divider {
-    display: none;
-  }
-
-  /* Grids */
-  .grid-2 {
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
-  }
-
-  .card-group .resource-pill {
-    width: 100%;
-    justify-content: center;
-    text-align: center;
-    padding: 0.75rem 1rem;
-  }
-
-  .competency-grid {
-    grid-template-columns: 1fr;
-  }  
-
-  /* Weeks Sidebar */
-  .weeks-layout {
-    flex-direction: column;
-  }
-  
-  .weeks-sidebar {
-    position: relative;
-    top: 0;
-    width: 100%;
-    margin-bottom: 2rem;
+    position: sticky;
+    top: -3.5rem; /* brand scrolls away, tabs stay */
+    z-index: 100;
+    margin: 0 calc(-1 * var(--space-4)) var(--space-5);
+    padding: 0 var(--space-4);
+    background: var(--surface);
     border-bottom: 1px solid var(--bu-border);
-    padding-bottom: 2rem;
   }
-
-  /* Dashboard Widgets */
-  .dashboard-grid {
-    grid-template-columns: 1fr;
-  }
-  
-  .music-player, .roulette-trigger-card {
-    min-height: auto;
-    padding: 1.25rem;
-  }
-
-  /* Roulette Modal/Page */
-  .roulette-box {
-    padding: 2rem 1rem;
-    border-radius: 1.5rem;
-  }
-  
-  .result-display {
-    font-size: 2.5rem;
-    height: auto;
-    min-height: 80px;
-    margin-bottom: 1.5rem;
-  }
-  
-  .btn-primary {
+  .nav-container { position: relative; display: flex; flex-wrap: wrap; align-items: stretch; gap: 0; }
+  .nav-brand { flex: 0 0 100%; height: 3.5rem; margin: 0; font-size: 1.375rem; }
+  .nav-divider { display: none; }
+  .nav-container > a:not(.nav-brand), .nav-dropdown { flex: 1 1 0; min-width: 0; }
+  .nav-container > a:not(.nav-brand), .dropdown-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: center;
     width: 100%;
-    margin-bottom: 1rem;
+    min-height: var(--tap);
+    padding: 0 var(--space-1);
+    font-size: var(--fs-caption);
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: center;
   }
-  
-  .btn-secondary {
-    width: 100%;
-    margin-left: 0;
+  .nav-link.active::after { bottom: -1px; height: 3px; border-radius: 3px 3px 0 0; }
+  .nav-dropdown { position: static; display: flex; }
+  .dropdown-content {
+    left: 0;
+    right: 0;
+    margin-top: var(--space-2);
+    padding: var(--space-2);
+    border-radius: var(--radius-l);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.18);
   }
-  
-  .controls-row {
+  .dropdown-content a {
+    display: flex;
+    align-items: center;
+    min-height: var(--tap);
+    padding: 0 var(--space-3);
+    border-radius: var(--radius-s);
+    font-size: var(--fs-body);
+    font-weight: 600;
+  }
+  .dropdown-content a:active { background: var(--red-tint); color: var(--bu-red); }
+
+  /* ---------- 4. Components ---------- */
+  /* Card */
+  .card, .competency-item, .week-detail-card, .roulette-box, .music-player, .roulette-trigger-card {
+    background: var(--surface);
+    border-radius: var(--radius-l);
+  }
+  .card { padding: var(--space-5) var(--space-4); }
+  .card h2 { font-size: var(--fs-heading); line-height: 1.35; }
+  .card p { font-size: 0.9375rem; }
+  .card .go-to-site {
+    display: block;
+    width: fit-content;
+    margin: var(--space-2) 0 0;
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius-pill);
+    background: var(--red-tint);
+    color: var(--bu-red);
+    font-size: var(--fs-label);
+    font-weight: 700;
+    flex-grow: 0;
+  }
+  .card-footer { margin: var(--space-4) 0 0; padding-top: var(--space-3); border-top: 1px solid var(--bu-border); }
+  .card.disabled { background: transparent; opacity: 1; }
+  .card:active:not(.disabled) { border-color: var(--bu-red); }
+
+  /* Chip / pill */
+  .project-samples-wrapper { margin-top: var(--space-4); }
+  .project-samples-title, .week-group-title { font-size: var(--fs-caption); color: var(--text-muted); }
+  .project-samples-list, .resource-bar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2);
+  }
+  .resource-pill {
+    justify-content: center;
+    min-height: var(--tap);
+    padding: var(--space-2) var(--space-3);
+    background: var(--surface);
+    color: var(--bu-dark);
+    font-size: var(--fs-label);
+    text-align: center;
+  }
+  a.resource-pill:active { background: var(--bu-red); border-color: var(--bu-red); color: #fff; }
+  .resource-pill.disabled { background: transparent; opacity: 0.6; }
+
+  /* Buttons and fields */
+  .btn-primary { width: 100%; min-height: var(--tap); margin-bottom: var(--space-3); border-radius: var(--radius-pill); box-shadow: none; }
+  .btn-primary:active { background: var(--red-press); }
+  .btn-secondary { width: 100%; min-height: var(--tap); margin-left: 0; border-radius: var(--radius-pill); }
+  .form-select { min-height: var(--tap); border-radius: var(--radius-s); }
+  .controls-row { flex-direction: column; }
+
+  /* ---------- 5. Pages ---------- */
+  /* Home */
+  .landing-header { margin: 0 calc(-1 * var(--space-4)) var(--space-6); padding: var(--space-5) var(--space-4); background: var(--surface); border-bottom: 1px solid var(--bu-border); }
+  .landing-header hr { display: none; }
+  .landing-header-content { flex-direction: column; align-items: flex-start; gap: var(--space-3); margin: 0; }
+  .header-text { font-size: 0.9375rem; font-weight: 400; }
+  .header-text br { display: none; }
+  .bu-logo, .header-divider { display: none; }
+  .grid-2, .competency-grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+
+  /* Course intro */
+  .competency-grid { gap: var(--space-3); }
+  .competency-item { padding: var(--space-4); }
+
+  /* Semester label beside page headings: darker for contrast */
+  main [style*="#9ca3af"] { color: var(--text-muted) !important; }
+
+  /* Student work: each project is one card */
+  .project-group-grid { column-count: 1; column-width: auto; margin-bottom: var(--space-6); }
+  .project-group-grid > div {
+    margin-bottom: var(--space-4);
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--bu-border);
+    border-radius: var(--radius-l);
+  }
+  .project-group-grid .project-media { margin: 0; border: 0; border-bottom: 1px solid var(--bu-border); border-radius: 0; }
+  .project-group-grid > div > .project-media + div {
+    display: flex;
     flex-direction: column;
+    margin: 0 !important;
+    padding: var(--space-4);
   }
-  
-  /* Project Group Grid */
-  .project-group-grid {
-    column-count: 1;
-    column-width: 100%;
+  .project-group-grid [style*="space-between"] { display: contents !important; }
+  .project-group-grid h3 { order: 1; font-size: var(--fs-heading) !important; line-height: 1.3; }
+  .project-group-grid .project-media + div p { order: 2; margin-top: var(--space-1) !important; }
+  .project-group-grid .project-media + div .text-link {
+    order: 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--tap);
+    margin-top: var(--space-3);
+    border-radius: var(--radius-pill);
+    background: var(--red-tint);
+    font-size: var(--fs-label) !important;
   }
+  .assignment1-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5) var(--space-3); }
+  .student-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4) var(--space-3); }
+  .student-avatar, .assignment1-grid .project-media { background: var(--surface); }
+  .student-name { font-size: var(--fs-label); font-weight: 600; }
+  .student-card-mini a.text-link { display: inline-flex; align-items: center; min-height: 44px; }
+  .student-card img { height: auto; }
+
+  /* Weekly schedule */
+  .weeks-layout { flex-direction: column; gap: var(--space-5); }
+  .weeks-sidebar {
+    position: static;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2);
+  }
+  .weeks-sidebar > :not(.week-list-link) { grid-column: 1 / -1; margin-bottom: 0; }
+  .week-group-title { margin: var(--space-3) 0 0; }
+  .week-list-link {
+    display: flex;
+    align-items: center;
+    min-height: var(--tap);
+    margin: 0;
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--bu-border);
+    border-radius: var(--radius-s);
+    background: var(--surface);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .week-list-link.active { background: var(--bu-red); border-color: var(--bu-red); color: #fff; }
+  .week-list-link.disabled { background: transparent; }
+  .week-detail-card { padding: var(--space-5) var(--space-4); margin-bottom: var(--space-4); scroll-margin-top: 4rem; }
+  .week-detail-title { font-size: var(--fs-title); line-height: 1.25; }
+
+  /* Widgets and roulette */
+  .dashboard-grid { grid-template-columns: minmax(0, 1fr); }
+  .music-player, .roulette-trigger-card { min-height: auto; padding: var(--space-4); }
+  .roulette-box { padding: var(--space-6) var(--space-4); }
+  .result-display { font-size: 2.5rem; height: auto; min-height: 80px; margin-bottom: var(--space-5); }
+
+  /* Lightbox */
+  .lightbox-image { width: calc(100vw - 1rem); }
+  .lightbox-close {
+    top: max(0.75rem, env(safe-area-inset-top));
+    right: 0.75rem;
+    width: var(--tap);
+    height: var(--tap);
+    background: rgba(0, 0, 0, 0.6);
+  }
+}
+
+/* Narrow phones */
+@media (max-width: 360px) {
+  .project-samples-list, .resource-bar, .assignment1-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Touch screens: no stuck hover effects */
+@media (hover: none) {
+  .card:hover:not(.disabled),
+  .student-card-mini:hover,
+  .roulette-trigger-card:hover { transform: none; }
+  .project-media:hover img { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }
