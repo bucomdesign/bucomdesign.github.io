@@ -35,7 +35,10 @@
           <a href="https://www.bu.edu/com/profile/jen-jiun-choi/" target="_blank" class="text-link">Prof. Jen Jiun Choi</a>
         </div>
         <aside class="mini-player" aria-label="Class playlist">
-          <iframe title="Class playlist on Spotify" src="https://open.spotify.com/embed/playlist/0T4kprX9eGEqUk0ygY5jmV?theme=0" style="filter:invert(1) hue-rotate(180deg) brightness(1.18)" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+          <img class="mini-cover" alt="" hidden>
+          <a class="mini-title" href="https://open.spotify.com/playlist/0T4kprX9eGEqUk0ygY5jmV" target="_blank" rel="noopener">Class playlist<small>on Spotify</small></a>
+          <button class="mini-play" type="button" aria-label="Play class playlist" disabled>&#9654;&#xFE0E;</button>
+          <div class="mini-engine" aria-hidden="true" inert><div id="spotify-engine"></div></div>
         </aside>
       </div>
       <hr style="border: 0; border-top: 1px solid var(--bu-border);">
@@ -257,5 +260,28 @@
     schedule();
   })();
   </script>
+<script>
+  // White player: the hidden Spotify embed plays the music
+  window.onSpotifyIframeApiReady = function (api) {
+    var button = document.querySelector('.mini-play');
+    api.createController(document.getElementById('spotify-engine'),
+      { uri: 'spotify:playlist:0T4kprX9eGEqUk0ygY5jmV', width: 300, height: 80 },
+      function (player) {
+        button.disabled = false;
+        button.addEventListener('click', function () { player.togglePlay(); });
+        player.addListener('playback_update', function (e) {
+          var paused = e.data.isPaused;
+          button.textContent = paused ? '\u25B6\uFE0E' : '\u275A\u275A';
+          button.setAttribute('aria-label', (paused ? 'Play' : 'Pause') + ' class playlist');
+        });
+      });
+  };
+  // Playlist cover, shown in its original colors
+  fetch('https://open.spotify.com/oembed?url=https://open.spotify.com/playlist/0T4kprX9eGEqUk0ygY5jmV')
+    .then(function (r) { return r.json(); })
+    .then(function (d) { var i = document.querySelector('.mini-cover'); i.src = d.thumbnail_url; i.hidden = false; })
+    .catch(function () {});
+  </script>
+  <script src="https://open.spotify.com/embed/iframe-api/v1" async></script>
 </body>
 </html>
