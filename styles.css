@@ -1390,12 +1390,73 @@ img, video, iframe {
 }
 
 /* -----------------------------------------------------------------
-   SEMESTER HIGHLIGHT (home page)
+   SEMESTER HIGHLIGHT CAROUSEL (home page)
 ----------------------------------------------------------------- */
+.highlights {
+  margin-bottom: 4rem;
+}
+
+.highlights-track {
+  display: flex;
+  gap: 0;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+.highlights-track::-webkit-scrollbar {
+  display: none;
+}
+
+.highlights-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 0.75rem;
+}
+
+.highlights-controls[hidden] {
+  display: none;
+}
+
+.highlights-dots {
+  display: flex;
+}
+
+.highlights-dot {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.highlights-dot::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  background: #c4c4c4;
+  transition: all 0.2s;
+}
+
+.highlights-dot[aria-current="true"]::before {
+  width: 28px;
+  background: var(--bu-red);
+}
+
 .highlight {
+  flex: 0 0 100%;
+  min-width: 0;
+  scroll-snap-align: start;
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-  margin-bottom: 4rem;
   overflow: hidden;
   background: white;
   border: 1px solid var(--bu-border);
@@ -1449,8 +1510,41 @@ img, video, iframe {
   background: #990000;
 }
 
+/* Panoramic group photo: a full-width banner above the text */
+.highlight-wide {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+}
+
+.highlight-wide .highlight-media img {
+  height: auto;
+  aspect-ratio: 2036 / 431;
+}
+
+/* On phones: headline, then the whole photo edge to edge, then details */
 @media (max-width: 768px) {
-  .highlight { grid-template-columns: minmax(0, 1fr); margin-bottom: var(--space-7); }
+  .highlight-wide {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: var(--space-5) 0;
+  }
+  .highlight-wide .highlight-body { display: contents; }
+  .highlight-wide .highlight-body > * { margin-left: var(--space-4); margin-right: var(--space-4); }
+  .highlight-wide .highlight-label { order: 1; }
+  .highlight-wide .section-title { order: 2; }
+  .highlight-wide .highlight-media { order: 3; margin: var(--space-4) 0; }
+  .highlight-wide .highlight-text { order: 4; }
+  .highlight-wide .highlight-link { order: 5; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .highlights-track { scroll-behavior: auto; }
+}
+
+@media (max-width: 768px) {
+  .highlights { margin-bottom: var(--space-7); }
+  .highlight { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
   .highlight-media img { height: auto; }
   .highlight-body { padding: var(--space-5) var(--space-4); }
   .highlight-link { align-self: stretch; justify-content: center; }
