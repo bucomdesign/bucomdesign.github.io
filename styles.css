@@ -1138,7 +1138,8 @@ footer {
 
 /* -----------------------------------------------------------------
    MOBILE DESIGN SYSTEM  (768px and below; desktop is unaffected)
-   1. Tokens  2. Type  3. Navigation  4. Components  5. Pages
+   Text size, weight, tracking and leading are inherited from the web styles.
+   1. Tokens  2. Page  3. Navigation  4. Components  5. Pages
 ----------------------------------------------------------------- */
 img, video, iframe {
   max-width: 100%;
@@ -1158,13 +1159,6 @@ img, video, iframe {
     --surface: #FFFFFF;
     --bu-gray-light: #EEEDEA;
     --bu-border: #E3E1DD;
-    /* Type */
-    --fs-display: clamp(1.625rem, 8vw, 2rem);
-    --fs-title: 1.375rem;
-    --fs-heading: 1.125rem;
-    --fs-body: 1rem;
-    --fs-label: 0.875rem;
-    --fs-caption: 0.75rem;
     /* Space (4pt scale) */
     --space-1: 0.25rem;
     --space-2: 0.5rem;
@@ -1182,14 +1176,12 @@ img, video, iframe {
 
   /* ---------- 2. Type and page ---------- */
   html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-  body { background: var(--canvas); font-size: var(--fs-body); }
+  body { background: var(--canvas); }
   .page-container { padding: 0 var(--space-4) var(--space-6); min-height: 100svh; }
   h1, h2, h3 { text-wrap: balance; }
-  .page-title { font-size: var(--fs-display); font-weight: 800; letter-spacing: -0.025em; line-height: 1.12; }
-  .page-subtitle { flex-wrap: wrap; font-size: var(--fs-body); margin-bottom: var(--space-5); }
-  .section-title { font-size: var(--fs-title); font-weight: 800; letter-spacing: -0.015em; line-height: 1.25; }
-  .section-desc { font-size: 0.9375rem; margin-bottom: var(--space-4); }
-  footer { margin-top: var(--space-7); padding-top: var(--space-5); font-size: var(--fs-caption); line-height: 1.7; }
+  .page-subtitle { flex-wrap: wrap; margin-bottom: var(--space-5); }
+  .section-desc { margin-bottom: var(--space-4); }
+  footer { margin-top: var(--space-7); padding-top: var(--space-5); }
   a:focus-visible, button:focus-visible, select:focus-visible { outline: 3px solid var(--bu-red); outline-offset: 2px; }
 
   /* ---------- 3. Navigation: tabs stay pinned while scrolling ---------- */
@@ -1203,7 +1195,7 @@ img, video, iframe {
     border-bottom: 1px solid var(--bu-border);
   }
   .nav-container { position: relative; display: flex; flex-wrap: wrap; align-items: stretch; gap: 0; }
-  .nav-brand { flex: 0 0 100%; height: 3.5rem; margin: 0; font-size: 1.375rem; }
+  .nav-brand { flex: 0 0 100%; height: 3.5rem; margin: 0; }
   .nav-divider { display: none; }
   .nav-container > a:not(.nav-brand), .nav-dropdown { flex: 1 1 0; min-width: 0; }
   .nav-container > a:not(.nav-brand), .dropdown-trigger {
@@ -1213,9 +1205,7 @@ img, video, iframe {
     width: 100%;
     min-height: var(--tap);
     padding: 0 var(--space-1);
-    font-size: var(--fs-caption);
-    font-weight: 700;
-    line-height: 1.2;
+
     text-align: center;
   }
   .nav-link.active::after { bottom: -1px; height: 3px; border-radius: 3px 3px 0 0; }
@@ -1234,8 +1224,7 @@ img, video, iframe {
     min-height: var(--tap);
     padding: 0 var(--space-3);
     border-radius: var(--radius-s);
-    font-size: var(--fs-body);
-    font-weight: 600;
+
   }
   .dropdown-content a:active { background: var(--red-tint); color: var(--bu-red); }
 
@@ -1246,8 +1235,6 @@ img, video, iframe {
     border-radius: var(--radius-l);
   }
   .card { padding: var(--space-5) var(--space-4); }
-  .card h2 { font-size: var(--fs-heading); line-height: 1.35; }
-  .card p { font-size: 0.9375rem; }
   .card .go-to-site {
     display: block;
     width: fit-content;
@@ -1256,8 +1243,7 @@ img, video, iframe {
     border-radius: var(--radius-pill);
     background: var(--red-tint);
     color: var(--bu-red);
-    font-size: var(--fs-label);
-    font-weight: 700;
+
     flex-grow: 0;
   }
   .card-footer { margin: var(--space-4) 0 0; padding-top: var(--space-3); border-top: 1px solid var(--bu-border); }
@@ -1266,7 +1252,7 @@ img, video, iframe {
 
   /* Chip / pill */
   .project-samples-wrapper { margin-top: var(--space-4); }
-  .project-samples-title, .week-group-title { font-size: var(--fs-caption); color: var(--text-muted); }
+  .project-samples-title, .week-group-title { color: var(--text-muted); }
   .project-samples-list, .resource-bar {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1278,7 +1264,7 @@ img, video, iframe {
     padding: var(--space-2) var(--space-3);
     background: var(--surface);
     color: var(--bu-dark);
-    font-size: var(--fs-label);
+
     text-align: center;
   }
   a.resource-pill:active { background: var(--bu-red); border-color: var(--bu-red); color: #fff; }
@@ -1296,7 +1282,6 @@ img, video, iframe {
   .landing-header { margin: 0 calc(-1 * var(--space-4)) var(--space-6); padding: var(--space-5) var(--space-4); background: var(--surface); border-bottom: 1px solid var(--bu-border); }
   .landing-header hr { display: none; }
   .landing-header-content { flex-direction: column; align-items: flex-start; gap: var(--space-3); margin: 0; }
-  .header-text { font-size: 0.9375rem; font-weight: 400; }
   .header-text br { display: none; }
   .bu-logo, .header-divider { display: none; }
   .grid-2, .competency-grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
@@ -1325,7 +1310,7 @@ img, video, iframe {
     padding: var(--space-4);
   }
   .project-group-grid [style*="space-between"] { display: contents !important; }
-  .project-group-grid h3 { order: 1; font-size: var(--fs-heading) !important; line-height: 1.3; }
+  .project-group-grid h3 { order: 1; }
   .project-group-grid .project-media + div p { order: 2; margin-top: var(--space-1) !important; }
   .project-group-grid .project-media + div .text-link {
     order: 3;
@@ -1336,12 +1321,11 @@ img, video, iframe {
     margin-top: var(--space-3);
     border-radius: var(--radius-pill);
     background: var(--red-tint);
-    font-size: var(--fs-label) !important;
+
   }
   .assignment1-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5) var(--space-3); }
   .student-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4) var(--space-3); }
   .student-avatar, .assignment1-grid .project-media { background: var(--surface); }
-  .student-name { font-size: var(--fs-label); font-weight: 600; }
   .student-card-mini a.text-link { display: inline-flex; align-items: center; min-height: 44px; }
   .student-card img { height: auto; }
 
@@ -1365,14 +1349,11 @@ img, video, iframe {
     border: 1px solid var(--bu-border);
     border-radius: var(--radius-s);
     background: var(--surface);
-    font-size: 0.8125rem;
-    font-weight: 600;
-    line-height: 1.3;
+
   }
   .week-list-link.active { background: var(--bu-red); border-color: var(--bu-red); color: #fff; }
   .week-list-link.disabled { background: transparent; }
   .week-detail-card { padding: var(--space-5) var(--space-4); margin-bottom: var(--space-4); scroll-margin-top: 4rem; }
-  .week-detail-title { font-size: var(--fs-title); line-height: 1.25; }
 
   /* Widgets and roulette */
   .dashboard-grid { grid-template-columns: minmax(0, 1fr); }
