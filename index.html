@@ -31,13 +31,13 @@
         <img src="https://bucomdesign.github.io/bulogo.png" alt="Boston University" class="bu-logo">
         <div class="header-divider"></div>
         <div class="header-text">
-          Boston University College of Communication courses taught by <br>
-          <a href="https://www.bu.edu/com/profile/jen-jiun-choi/" target="_blank" class="text-link">Prof. Jen Jiun Choi</a>
+          <span>Boston University College of Communication</span>
+          <span>courses taught by <a href="https://www.bu.edu/com/profile/jen-jiun-choi/" target="_blank" class="text-link">Prof. Jen Jiun Choi</a></span>
         </div>
-        <aside class="mini-player" aria-label="Class playlist">
-          <img class="mini-cover" alt="" hidden>
-          <a class="mini-title" href="https://open.spotify.com/playlist/0T4kprX9eGEqUk0ygY5jmV" target="_blank" rel="noopener">Class playlist<small>on Spotify</small></a>
-          <button class="mini-play" type="button" aria-label="Play class playlist" disabled>&#9654;&#xFE0E;</button>
+        <aside class="mini-player" aria-label="Class Activity Jam">
+          <img class="mini-cover" alt="" src="https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da840ee1ad6980b536af40eab8e5">
+          <a class="mini-title" href="https://open.spotify.com/playlist/0T4kprX9eGEqUk0ygY5jmV" target="_blank" rel="noopener">Class Activity Jam<small>on Spotify</small></a>
+          <button class="mini-play" type="button" aria-label="Play Class Activity Jam" disabled>&#9654;&#xFE0E;</button>
           <div class="mini-engine" aria-hidden="true" inert><div id="spotify-engine"></div></div>
         </aside>
       </div>
@@ -272,15 +272,10 @@
         player.addListener('playback_update', function (e) {
           var paused = e.data.isPaused;
           button.textContent = paused ? '\u25B6\uFE0E' : '\u275A\u275A';
-          button.setAttribute('aria-label', (paused ? 'Play' : 'Pause') + ' class playlist');
+          button.setAttribute('aria-label', (paused ? 'Play' : 'Pause') + ' Class Activity Jam');
         });
       });
   };
-  // Playlist cover, shown in its original colors
-  fetch('https://open.spotify.com/oembed?url=https://open.spotify.com/playlist/0T4kprX9eGEqUk0ygY5jmV')
-    .then(function (r) { return r.json(); })
-    .then(function (d) { var i = document.querySelector('.mini-cover'); i.src = d.thumbnail_url; i.hidden = false; })
-    .catch(function () {});
   </script>
   <script src="https://open.spotify.com/embed/iframe-api/v1" async></script>
 </body>
