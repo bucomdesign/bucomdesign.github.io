@@ -1566,3 +1566,9 @@ img, video, iframe {
 /* Header sentence: always two tidy lines */
 .header-text span{display:block}
 @media(max-width:760px){.header-text{font-size:clamp(.75rem,3.8vw,1.125rem)}.header-text span{white-space:nowrap}}
+/* Phones: larger group photo that swipes sideways, nobody cropped out */
+@media(max-width:768px){
+.highlight-wide .highlight-media{display:block;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin}
+.highlight-wide .highlight-media img{width:auto;max-width:none;height:190px}
+.highlight-wide .highlight-media::after{content:"Swipe photo to see everyone \2194";display:block;position:sticky;left:0;padding-top:.35rem;text-align:center;font-size:.75rem;color:var(--text-muted)}
+}
