@@ -6,7 +6,7 @@
   <title>Boston University - Design Strategy</title>
   <link rel="icon" type="image/png" href="https://bucomdesign.github.io/favicon.png">
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=2" />
 <script type="importmap">
 {
   "imports": {
@@ -34,10 +34,10 @@
           <span>Boston University College of Communication</span>
           <span>courses taught by <a href="https://www.bu.edu/com/profile/jen-jiun-choi/" target="_blank" class="text-link">Prof. Jen Jiun Choi</a></span>
         </div>
-        <aside class="mini-player" aria-label="Class Activity Jam">
+        <aside class="mini-player" aria-label="Class playlist">
           <img class="mini-cover" alt="" src="https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da840ee1ad6980b536af40eab8e5">
-          <a class="mini-title" href="https://open.spotify.com/playlist/0T4kprX9eGEqUk0ygY5jmV" target="_blank" rel="noopener">Class Activity Jam<small>on Spotify</small></a>
-          <button class="mini-play" type="button" aria-label="Play Class Activity Jam" disabled>&#9654;&#xFE0E;</button>
+          <a class="mini-title" href="https://open.spotify.com/playlist/0T4kprX9eGEqUk0ygY5jmV" target="_blank" rel="noopener">Class playlist<small>on Spotify</small></a>
+          <button class="mini-play" type="button" aria-label="Play class playlist" disabled>&#9654;&#xFE0E;</button>
           <div class="mini-engine" aria-hidden="true" inert><div id="spotify-engine"></div></div>
         </aside>
       </div>
@@ -272,7 +272,7 @@
         player.addListener('playback_update', function (e) {
           var paused = e.data.isPaused;
           button.textContent = paused ? '\u25B6\uFE0E' : '\u275A\u275A';
-          button.setAttribute('aria-label', (paused ? 'Play' : 'Pause') + ' Class Activity Jam');
+          button.setAttribute('aria-label', (paused ? 'Play' : 'Pause') + ' class playlist');
         });
       });
   };
