@@ -1564,10 +1564,10 @@ img, video, iframe {
 .mini-engine{position:absolute;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none}
 @media(max-width:760px){.mini-player{margin-left:0}}
 /* Header sentence: larger, two tidy lines */
-.header-text{font-size:1.4rem}
+.header-text{font-size:1.125rem}
 .header-text>span{display:block}
 .name-short{display:none}
-@media(max-width:760px){.header-text{font-size:clamp(.9rem,4.6vw,1.4rem)}.name-full{display:none}.name-short{display:inline}}
+@media(max-width:760px){.header-text{font-size:clamp(.9rem,4.6vw,1.125rem)}.name-full{display:none}.name-short{display:inline}}
 /* Phones: larger group photo that swipes sideways, nobody cropped out */
 @media(max-width:768px){
 .highlight-wide .highlight-media{display:block;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin}
@@ -1577,3 +1577,6 @@ img, video, iframe {
 /* Course labels: turn red on hover */
 .highlight-label a{color:inherit;text-decoration:none}
 .highlight-label a:hover,.highlight-label a:focus-visible{color:var(--bu-red)}
+
+/* Consistent keyboard focus on every page */
+a:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid var(--bu-red);outline-offset:3px}
