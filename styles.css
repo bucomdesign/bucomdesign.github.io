@@ -1563,3 +1563,6 @@ img, video, iframe {
 .mini-play:disabled{opacity:.4;cursor:default}
 .mini-engine{position:absolute;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none}
 @media(max-width:760px){.mini-player{margin-left:0}}
+/* Header sentence: always two tidy lines */
+.header-text span{display:block}
+@media(max-width:760px){.header-text{font-size:clamp(.75rem,3.8vw,1.125rem)}.header-text span{white-space:nowrap}}
